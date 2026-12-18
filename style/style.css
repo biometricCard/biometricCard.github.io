@@ -3,19 +3,20 @@
 :root {
 	--primary: #0f62fe;
 	--bg: #f5f7fa;
-	--white: #ffffff;
+	--white: #FFF;
 	--text: #111;
 	--sidebar-width: 260px;
-	--bgPg: #fff;
+	--bgPg: #FFF;
 	--heightCrt: 8.64cm;
-	--widthCrt:  5.45cm;
-	--pdngTopBtm : 0.5cm;
-	--pdngLat : 0.5cm;
-	--vrGap : 1cm;
-	--pgBrdr:2px;
-	--brdr:1px;
-	--brdrRdio:10px;
-	--rtCrd :0deg;
+	--widthCrt: 5.45cm;
+	--pdngTopBtm: 0.5cm;
+	--pdngLat: 0.5cm;
+	--vrGap: 1cm;
+	--pgBrdr: 2px;
+	--brdr: 1px;
+	--brdrRdio: 10px;
+	--rtCrd: 0deg;
+	--rtPg: 0deg;
 }
 * {
 	margin: 0;
@@ -188,10 +189,10 @@
 }
 .reglage input {
 	border: #007bff 1px solid;
-    border-radius: 3px;
-    padding: 5px;
-    width: 60px;
-    font-size: 15px;
+	border-radius: 3px;
+	padding: 5px;
+	width: 60px;
+	font-size: 15px;
 }
 .upldImg {
 	width: fit-content;
@@ -242,6 +243,7 @@
 }
 .pg2 {
 	direction: rtl;
+	transform: rotate(var(--rtPg));
 }
 
 /* العناصر الداخلية (اختياري للتنسيق فقط) */
@@ -251,7 +253,7 @@
 	height: var(--heightCrt);
 	width: var(--widthCrt);
 }
-.boxB{
+.boxB {
 	transform: rotate(var(--rtCrd));
 }
 
@@ -291,7 +293,7 @@ button {
 	position: relative;
 	background-color: #007bff;
 	color: #fff;
-	padding: 12px 25px;
+	padding: 8px 15px;;
 	border: none;
 	border-radius: 8px;
 	font-size: 1.1em;
@@ -302,7 +304,7 @@ button {
 	align-items: center;
 	gap: 5px;
 	cursor: pointer;
-	border: #006adc solid 2px;
+	border: #0273ec solid 2px;
 	box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.15);
 	/* 1. إضافة تأثير انتقالي ناعم للحركة */
 	transition: transform 0.1s ease;

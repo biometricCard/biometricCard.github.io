@@ -16,94 +16,130 @@
 			>
 				Settings <img src="./imgs/Settings.svg" alt="" />
 			</button>
+
 			<div id="reglage" class="reglage n">
+				<span>height :</span>
 				<div>
-					<span>height :</span>
 					<input
+						id="--heightCrt"
 						class="inpColor"
 						type="number"
 						value="8.64"
 						step="0.01"
-						oninput="prRoot('--heightCrt',this.value+'cm')"
+						oninput="prRoot(this.id,this.value+'cm')"
 					/>
 					cm
+				</div>
+				<div>
 					<span>width :</span>
 					<input
+						id="--widthCrt"
 						type="number"
 						value="5.45"
 						step="0.01"
-						oninput="prRoot('--widthCrt',this.value+'cm')"
+						oninput="prRoot(this.id,this.value+'cm')"
 					/>
 					cm
+				</div>
+				<div>
 					<span>number : </span>
 					<input id="nmbrCrt" type="number" value="9" step="1" min="1" /> cm
-					<br />
-					<br />
+				</div>
+				<br />
+				<br />
+				<div>
 					<span>Page background color :</span>
 					<input
+						id="--bgPg"
 						type="color"
-						style="height: 20px; color: #fff; padding: 0px"
-						value="#fff"
-						oninput="prRoot('--bgPg',this.value)"
+						style="height: 20px; color: #FFFFFF; padding: 0px"
+						value="#FFFFFF"
+						oninput="prRoot(this.id,this.value)"
 					/>
-					<br />
-					<br />
+				</div>
+				<br />
+				<br />
+				<div>
 					<span> padding Lateral : </span>
 					<input
+						id="--pdngLat"
 						type="number"
 						value="0.5"
 						step="0.1"
 						min="0"
-						oninput="prRoot('--pdngLat',this.value+'cm')"
+						oninput="prRoot(this.id,this.value+'cm')"
 					/>
 					cm
+				</div>
+				<div>
 					<span> padding Horizontal : </span>
 					<input
+						id="--pdngTopBtm"
 						type="number"
 						value="0.5"
 						step="0.1"
 						min="0"
-						oninput="prRoot('--pdngTopBtm',this.value+'cm')"
+						oninput="prRoot(this.id,this.value+'cm')"
 					/>
 					cm
+				</div>
+				<div>
 					<span> gap : </span>
 					<input
+						id="--vrGap"
 						type="number"
 						value="1.0"
 						step="0.1"
 						min="0"
-						oninput="prRoot('--vrGap',this.value+'cm')"
+						oninput="prRoot(this.id,this.value+'cm')"
 					/>
 					cm
-					<br />
-					<br />
+				</div>
+				<br />
+				<br />
+				<div>
 					<span>Image border : </span>
 					<input
+						id="--brdr"
 						type="number"
 						value="1"
 						step="1"
 						min="0"
-						oninput="prRoot('--brdr',this.value+'px')"
+						oninput="prRoot(this.id,this.value+'px')"
 					/>
 					px
+				</div>
+				<div>
 					<span> Image border-radius : </span>
 					<input
+						id="--brdrRdio"
 						type="number"
 						value="10"
 						step="1"
 						min="0"
-						oninput="prRoot('--brdrRdio',this.value+'px')"
+						oninput="prRoot(this.id,this.value+'px')"
 					/>
 					px
+				</div>
+				<div>
 					<span>page border : </span>
 					<input
+						id="--pgBrdr"
 						type="number"
 						value="2"
 						step="1"
 						min="0"
-						oninput="prRoot('--pgBrdr',this.value+'px')"
+						oninput="prRoot(this.id,this.value+'px')"
 					/>
 					px
+				</div>
+				<div>
+					<button
+						onclick="localStorage.removeItem('strge');location.reload();"
+						style="border-color:#e40404; background: red"
+					>
+						Reset ↻<!-- <img src="./imgs/rotation.svg" alt="" /> -->
+					</button>
 				</div>
 			</div>
 
@@ -160,12 +196,21 @@
 					</div>
 				</label>
 			</div>
-			<div style="margin-top: -40px">
+
+			<div
+				style="margin-top: -40px; display: flex; justify-content: space-between"
+			>
 				<button
-					onclick="rtCrt+=90;prRoot('--rtCrd',rtCrt+'deg')"
+					onclick="rtCrd+=90;prRoot('--rtCrd',rtCrd+'deg')"
 					style="margin: 0 20px 20px"
 				>
-					Rotation <img src="./imgs/rotation.svg" alt="" />
+					Rotat img <img src="./imgs/rotation.svg" alt="" />
+				</button>
+				<button
+					onclick="rtPg+=180;prRoot('--rtPg',rtPg+'deg')"
+					style="margin: 0 20px 20px"
+				>
+					Rotat page <img src="./imgs/rotation.svg" alt="" />
 				</button>
 			</div>
 			<div id="pageBack" class="ferPage pg2">

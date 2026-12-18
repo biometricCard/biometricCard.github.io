@@ -6,27 +6,30 @@ const inputBack = gebi("inputBack");
 const nmbrCrt = gebi("nmbrCrt");
 let pageFc = gebi("pageFc");
 let pageBack = gebi("pageBack");
-let rtCrt = 0;
-
+let strge = JSON.parse(localStorage.getItem("strge")) || {};
+const nmImg = strge.nmImg || 9
+let rtCrd = strge['--rtCrd']?.replace('deg', '') * 1 || 0;
+let rtPg = strge['--rtPg']?.replace('deg', '') * 1 || 0;
 function gebi(pr) {
 	return document.getElementById(pr);
 }
 function prRoot(root, val) {
 	document.documentElement.style.setProperty(root, val);
+	strge[root] = val;
+	localStorage.setItem("strge", JSON.stringify(strge));
 }
-/* function toglDiv() {
-	gebi("reglage").classList.toggle("n");
-} */
-
 // change height and width
 nmbrCrt.addEventListener("input", () => {
 	const valueNm = nmbrCrt.value * 1;
 	if (!valueNm) return;
 	remvApendChild(pageFc, valueNm);
 	remvApendChild(pageBack, valueNm);
+	strge.nmImg = valueNm;
+	localStorage.setItem("strge", JSON.stringify(strge));
 });
-remvApendChild(pageFc, 9);
-remvApendChild(pageBack, 9);
+
+remvApendChild(pageFc, nmImg);
+remvApendChild(pageBack, nmImg);
 function remvApendChild(prnt, num) {
 	const boxs = prnt.querySelectorAll("img");
 	let dfrnc = boxs.length - num;
@@ -70,10 +73,12 @@ function upldImg(ev, boxs) {
 	}
 }
 
-// rotation
-function rotation() {
-	const boxB = document.querySelectorAll(".boxB");
-	boxB.forEach(elmnt => {
-		elmnt.classList.toggle("rotation");
-	});
+if (strge) {
+	for (let root in strge) {
+		let vl = String(strge[root]);
+		document.documentElement.style.setProperty(root, vl);
+		vl = vl.replace('px', ''); vl = vl.replace('cm', '');
+		console.log(vl);
+		if (gebi(root)) gebi(root).value = vl;
+	}
 }
